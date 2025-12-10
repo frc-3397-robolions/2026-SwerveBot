@@ -15,27 +15,40 @@ import frc.lib.util.COTSTalonFXSwerveConstants;
 import frc.lib.util.SwerveModuleConstants;
 
 
-public final class Constants {
+public final class Constants { 
 
     public static final class ButtonMap {
-        public static final int L1 = 5;
-        public static final int L2 = 3;
-        public static final int L3 = 4;
-        public static final int L4 = 6;
-        public static final int L23 = 1;
-        public static final int L34 = 2;
-        public static final int Floor = 1; // axis
-        public static final int Barge = 3; // axis
-        public static final int Processor = 2; // axis
-        public static final int cIn = 9;
-        public static final int cOut = 10;
-        public static final int aIn = 2; // trigger -- XBox
-        public static final int aOut = 1; // XBox
-        public static final int ClimbIn = 2; // trigger  -- XBox
-        public static final int ClimbOut = 5; // Xbox
-        public static final int Callibration = 10; // Xbox
-    }
+       // public static final int buttonName = buttonValue;
 
+        /**
+         * BUTTON BOX
+         * top left = 5
+         * pink = 3
+         * cyan = 4
+         * top right = 6
+         * purple = 1
+         * red = 2
+         * bottom left = axus 2
+         * bottom right = axis 3
+         * small left  = 9
+         * small right = 10
+         * 
+         * XBOX
+         * A = 1
+         * B = 2
+         * Y = 4
+         * X = 3
+         * LB = 5
+         * RB = 6
+         * capture = 7
+         * menu = 8
+         * right stick in = 10
+         * left stick in = 9
+         * LT = 2
+         * RT = 3
+         */
+    }
+    //Tunes controller inputs
     public static class OperatorConstants {
       public static final int kDriverControllerPort = 0;
       public static final double kDeadband = 0.08;
@@ -52,15 +65,11 @@ public final class Constants {
     public static final double stickDeadband = 0.1;
 
     public static final class Swerve {
-        //public static final int pigeonID = 1;
 
         public static InvertedValue driveMotorInvert = InvertedValue.CounterClockwise_Positive;
         public static InvertedValue angleMotorInvert = InvertedValue.Clockwise_Positive;
         public static SensorDirectionValue cancoderInvert = SensorDirectionValue.Clockwise_Positive;//SensorDirectionValue.CounterClockwise_Positive;
         public static final COTSTalonFXSwerveConstants chosenModule =  new COTSTalonFXSwerveConstants(Units.inchesToMeters(3), 25.9, 4.67, 15, 0, 0, driveMotorInvert, angleMotorInvert, cancoderInvert);
-        //COTSTalonFXSwerveConstants.WCP.SwerveXStandard.KrakenX60(4.67);//TODO: This must be tuned to specific robot
-        //COTSTalonFXSwerveConstants.SDS.MK4i.Falcon500(COTSTalonFXSwerveConstants.SDS.MK4i.driveRatios.L2);
-
         /* Drivetrain Constants */
         public static final double trackWidth = Units.inchesToMeters(24.5); //TODO: This must be tuned to specific robot
         public static final double wheelBase = Units.inchesToMeters(26); //TODO: This must be tuned to specific robot
@@ -204,47 +213,8 @@ public final class Constants {
         public static final double kLoopTime = 0.020;
       }
 
-      public static final class States {
-        
-        // inches
-        public static Map<PositionState, Double> DesiredHeightMap = Map.of(
-            PositionState.Floor, 7.0,
-            PositionState.Home, 0.0,
-            PositionState.L2, 15.0,
-            PositionState.L23, 22.0,
-            PositionState.L3,30.0,
-            PositionState.L34, 40.0,
-            PositionState.L4, 56.0,
-            PositionState.Barge, 57.0,
-            PositionState.Processor, 7.0
-            );
-
-        // degrees
-        public static Map<PositionState, Double> DesiredAngleMap = Map.of(
-                PositionState.Floor, 180.0,
-                PositionState.Home, 0.0,
-                PositionState.L2, 45.0,
-                PositionState.L23, 180.0,
-                PositionState.L3, 45.0,
-                PositionState.L34, 180.0,
-                PositionState.L4, 70.0,
-                PositionState.Barge, 90.0,
-                PositionState.Processor, 170.0
-                );
-
-        public enum PositionState {
-            Floor,
-            Home,
-            L2,
-            L23,
-            L3,
-            L34,
-            L4,
-            Barge,
-            Processor
-        }
-      }
-
+     
+/** 
       public static final class ClawConstants {
         public static final int CANIDAngle = 15;
         public static final int CANIDDrive = 11;
@@ -261,6 +231,8 @@ public final class Constants {
         public static final double kMaxAccel = 5;
       }
 
+*/
+/** 
       public static final class ElevatorConstants {
         public static final int CANIDMotor1 = 13; //TODO: fix
         public static final int CANIDMotor2 = 14;
@@ -274,7 +246,8 @@ public final class Constants {
         public static final double kMaxAccel = .15;
         public static final double maxHeight = 57;
       }
-
+*/
+/* 
       public static final class IntakeConstants {
         public static final int kCANID = 16;
         public static final int distanceStop = 1;
@@ -283,5 +256,5 @@ public final class Constants {
         public static final double kNEOMaxSpeed = 5820 / 60;
         public static final double kv = 1.0 / (kNEOMaxSpeed * kVelocityFactor);
       }
-
+*/
 }

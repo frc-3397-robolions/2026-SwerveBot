@@ -1,9 +1,9 @@
 package frc.robot;
 
 import frc.robot.Constants.OperatorConstants;
-import frc.robot.Constants.States.PositionState;
+//import frc.robot.Constants.States.PositionState;
 import frc.robot.Constants.ButtonMap;
-import frc.robot.Constants.ElevatorConstants;
+//import frc.robot.Constants.ElevatorConstants;
 import edu.wpi.first.cameraserver.CameraServer;
 import edu.wpi.first.cscore.UsbCamera;
 import edu.wpi.first.util.datalog.IntegerArrayLogEntry;
@@ -49,11 +49,11 @@ public class RobotContainer {
 
     /* Subsystems */
     private final Swerve s_Swerve = new Swerve();
-    public final Elevator elevatorMotor1 = new Elevator(ElevatorConstants.CANIDMotor1);
-    public final Elevator elevatorMotor2 = new Elevator((ElevatorConstants.CANIDMotor2));
-    private final Claw claw = new Claw(elevatorMotor1);
-    private PositionState currentState = PositionState.Home;
-    private final Intake intake = new Intake();
+    //public final Elevator elevatorMotor1 = new Elevator(ElevatorConstants.CANIDMotor1);
+    //public final Elevator elevatorMotor2 = new Elevator((ElevatorConstants.CANIDMotor2));
+    //private final Claw claw = new Claw(elevatorMotor1);
+    //private PositionState currentState = PositionState.Home;
+    //private final Intake intake = new Intake();
     //private final UsbCamera frontCamera;
 
     public final LEDSubsystem led = new LEDSubsystem();
@@ -61,52 +61,10 @@ public class RobotContainer {
     
     /** The container for the robot. Contains subsystems, OI devices, and commands. */
     public RobotContainer() {
-        //intaking and outtaking coral and algae in auto
-        NamedCommands.registerCommand("intakeCoralNamed", intake.Intake_coral().asProxy());
+        //Establish named commands and event triggers for auto
         
-        new EventTrigger("OuttakeCoralAutoStart").onTrue(intake.OuttakeAutoStart());
-        new EventTrigger("OuttakeCoralAutoStop").onTrue(intake.OuttakeAutoStop());
 
-        new EventTrigger("outtakeAlgae").whileTrue(intake.Outtake_Algea());
-        new EventTrigger("intakeCoral").onTrue(intake.Intake_coral());
-        new EventTrigger("intakeAlgae").whileTrue(intake.Intake_Algea());
-        new EventTrigger("outtakeCoral").onTrue(intake.Outtake());
-        new EventTrigger("outtakeCoralStop").onTrue(intake.OuttakeStop());
-        
-        //elevator in auto
-        new EventTrigger("elevatorHome").onTrue(claw.rotateWrist(PositionState.Home))
-                                                                .onTrue(elevatorMotor1.setDesiredHeight(PositionState.Home))
-                                                                .onTrue(elevatorMotor2.setDesiredHeight(PositionState.Home));
-        new EventTrigger("elevatorL2").onTrue(claw.rotateWrist(PositionState.L2))
-                                                                .onTrue(elevatorMotor1.setDesiredHeight(PositionState.L2))
-                                                                .onTrue(elevatorMotor2.setDesiredHeight(PositionState.L2));
-        new EventTrigger("elevatorL3").onTrue(claw.rotateWrist(PositionState.L3))
-                                                                .onTrue(elevatorMotor1.setDesiredHeight(PositionState.L3))
-                                                                .onTrue(elevatorMotor2.setDesiredHeight(PositionState.L3));
-        new EventTrigger("elevatorL4").onTrue(claw.rotateWrist(PositionState.L4))
-                                                                .onTrue(elevatorMotor1.setDesiredHeight(PositionState.L4))
-                                                                .onTrue(elevatorMotor2.setDesiredHeight(PositionState.L4));
-        new EventTrigger("elevatorL23").onTrue(claw.rotateWrist(PositionState.L23))
-                                                                .onTrue(elevatorMotor1.setDesiredHeight(PositionState.L23))
-                                                                .onTrue(elevatorMotor2.setDesiredHeight(PositionState.L23));
-        new EventTrigger("elevatorL34").onTrue(claw.rotateWrist(PositionState.L34))
-                                                                .onTrue(elevatorMotor1.setDesiredHeight(PositionState.L34))
-                                                                .onTrue(elevatorMotor2.setDesiredHeight(PositionState.L34));
-        new EventTrigger("elevatorProcessor").onTrue(claw.rotateWrist(PositionState.Processor))
-                                                                .onTrue(elevatorMotor1.setDesiredHeight(PositionState.Processor))
-                                                                .onTrue(elevatorMotor2.setDesiredHeight(PositionState.Processor));
-        new EventTrigger("elevatorFloor").onTrue(claw.rotateWrist(PositionState.Floor))
-                                                                .onTrue(elevatorMotor1.setDesiredHeight(PositionState.Floor))
-                                                                .onTrue(elevatorMotor2.setDesiredHeight(PositionState.Floor));
-        new EventTrigger("elevatorBarge").onTrue(claw.rotateWrist(PositionState.Barge))
-                                                                .onTrue(elevatorMotor1.setDesiredHeight(PositionState.Barge))
-                                                                .onTrue(elevatorMotor2.setDesiredHeight(PositionState.Barge));
-        //new EventTrigger("elevatorL2").onTrue(Commands.runOnce(()->{setAutoHeight(PositionState.L2);}));
-        //new EventTrigger("outtakeAlgae").onTrue(Commands.runOnce(()->{System.out.println("dont");}));
-        
-        //new EventTrigger("outtakeAlgae").whileTrue(Commands.runOnce(()->{SmartDashboard.autoWorking = true;}));
-        //autoChooser = AutoBuilder.buildAutoChooser("New New New Auto");
-       
+        //Builds auto, must be done after named commands and event triggers are configured
         autoChooser = AutoBuilder.buildAutoChooser("Back L4 Right");
         /*Adds autos to autochooser to show on Smart Dashboard 
          * name is what you want it to show on dashboard. autoname is the pathplanner name */
@@ -143,12 +101,9 @@ public class RobotContainer {
             );*/
         //}
         
-        // frontCamera = CameraServer.startAutomaticCapture("camera", 0);
-        //CameraServer.startAutomaticCapture("camera", 0);
         // Configure the button bindings
         configureButtonBindings();
 
-        //Trigger coralDetectorTrigger = new Trigger(() -> intake.getPhotoSensor());
     }
 
     /**
@@ -161,50 +116,9 @@ public class RobotContainer {
         /* Driver Buttons */
         //m_driverController.button(ButtonMap.Callibration).onTrue(new InstantCommand(() -> s_Swerve.zeroHeading()));
 
-        setButtonAction(ButtonMap.L1, PositionState.Home);
-        setButtonAction(ButtonMap.L2, PositionState.L2);
-        setButtonAction(ButtonMap.L23, PositionState.L23);
-        setButtonAction(ButtonMap.L3, PositionState.L3);
-        setButtonAction(ButtonMap.L34, PositionState.L34);
-        setButtonAction(ButtonMap.L4, PositionState.L4);
-        setAxisAction(ButtonMap.Barge, PositionState.Barge);
-        setAxisAction(ButtonMap.Floor, PositionState.Floor);
-        setAxisAction(ButtonMap.Processor, PositionState.Processor);
-
-        m_operatorController.button(ButtonMap.cIn).onTrue(intake.Intake_coral());
-        m_operatorController.button(ButtonMap.cOut).whileTrue(intake.Outtake());
-
-        
-        m_driverController.button(ButtonMap.aIn).whileTrue(intake.Intake_Algea());
-        m_driverController.button(ButtonMap.aOut).whileTrue(intake.Outtake_Algea());
-        m_driverController.button(ButtonMap.aOut).onTrue(claw.flickWrist());
-
-        m_driverController.button(4).onTrue(s_Swerve.invertControlsCommand());
-
-        m_driverController.button(8).onTrue(s_Swerve.zeroHeadingCMD());
     }
 
-    private void setButtonAction(int button, PositionState state)
-    {
-        m_operatorController.button(button).onTrue(claw.rotateWrist(state));
-        m_operatorController.button(button).onTrue(elevatorMotor1.setDesiredHeight(state));
-        m_operatorController.button(button).onTrue(elevatorMotor2.setDesiredHeight(state));
-    }
-    private void setAutoHeight( PositionState state)
-    {
-        System.out.println("test elevator");
-        claw.rotateWrist(state);
-        elevatorMotor1.setDesiredHeight(state);
-        elevatorMotor2.setDesiredHeight(state);
-    }
     
-
-    private void setAxisAction(int button, PositionState state)
-    {
-        m_operatorController.axisMagnitudeGreaterThan(button, 0).onTrue(claw.rotateWrist(state));
-        m_operatorController.axisMagnitudeGreaterThan(button, 0).onTrue(elevatorMotor1.setDesiredHeight(state));
-        m_operatorController.axisMagnitudeGreaterThan(button,0).onTrue(elevatorMotor2.setDesiredHeight(state));
-    }
 
     /**
      * Use this to pass the autonomous command to the main {@link Robot} class.
